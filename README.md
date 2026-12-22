@@ -1,3 +1,4 @@
+
 # Cybersecurity Portfolio
 
 Welcome to my cybersecurity portfolio!
@@ -22,8 +23,8 @@ This repository documents my practical learning journey through hands-on labs, s
 | Operating Systems | Windows, Linux, Kali Linux |
 | Security Tools | Nmap, Wireshark, Burp Suite, Metasploit |
 | Web Security | OWASP Top 10, OWASP Juice Shop |
-| SIEM | Splunk – Currently Learning |
-| Programming | Python – Basics |
+| SIEM | Splunk (Currently Learning) |
+| Programming | Python (Basics) |
 
 ## Certifications and Training
 
@@ -37,6 +38,7 @@ This repository documents my practical learning journey through hands-on labs, s
 The following projects are part of my practical cybersecurity learning roadmap. I will add investigation results, screenshots and documentation as I complete each project.
 
 ### 01. SOC Monitoring with Splunk
+
 - Security log collection and monitoring
 - Failed login detection
 - Authentication investigation
@@ -45,6 +47,7 @@ The following projects are part of my practical cybersecurity learning roadmap. 
 **Status:** Planned
 
 ### 02. Network Traffic Analysis
+
 - Network packet analysis using Wireshark
 - DNS, TCP and HTTP traffic investigation
 - Identifying unusual network activity
@@ -52,6 +55,7 @@ The following projects are part of my practical cybersecurity learning roadmap. 
 **Status:** Planned
 
 ### 03. Windows Security Investigation
+
 - Windows Security Event Log analysis
 - Successful and failed login investigation
 - User account activity monitoring
@@ -59,6 +63,7 @@ The following projects are part of my practical cybersecurity learning roadmap. 
 **Status:** Planned
 
 ### 04. Web Application Security Testing
+
 - OWASP Juice Shop laboratory
 - Burp Suite testing
 - Vulnerability identification and documentation
@@ -66,6 +71,7 @@ The following projects are part of my practical cybersecurity learning roadmap. 
 **Status:** Planned
 
 ### 05. Network Vulnerability Assessment
+
 - Network discovery using Nmap
 - Port and service identification
 - Security assessment and reporting
@@ -74,11 +80,11 @@ The following projects are part of my practical cybersecurity learning roadmap. 
 
 ## Learning Objectives
 
-- Develop practical SOC Analyst skills.
-- Understand security monitoring and incident investigation.
-- Improve Linux and Windows security knowledge.
-- Learn SIEM tools and threat detection techniques.
-- Build a documented cybersecurity project portfolio.
+- Develop practical SOC Analyst skills
+- Understand security monitoring and incident investigation
+- Improve Linux and Windows security knowledge
+- Learn SIEM tools and threat detection techniques
+- Build a documented cybersecurity project portfolio
 
 ## Connect With Me
 
