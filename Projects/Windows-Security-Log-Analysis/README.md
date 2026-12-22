@@ -24,6 +24,12 @@ This project focuses on analysing Windows Security Logs using Windows Event View
 - Opened a successful logon event.
 - Examined the event details using the General tab.
 
+### 3. Failed Logon Investigation
+
+- Filtered Windows Security logs using Event ID 4625.
+- Opened a failed logon event.
+- Examined authentication failure details.
+
 ## Screenshots
 
 ### Security Event Viewer
@@ -34,11 +40,14 @@ This project focuses on analysing Windows Security Logs using Windows Event View
 
 ![Windows Event ID 4624](event-id-4624.png)
 
+### Event ID 4625 – Failed Logon
+
+![Windows Event ID 4625](event-id-4625.png)
+
 ## Upcoming Tasks
 
 - Understand Windows logon types.
-- Investigate Event ID 4625 – Failed Logon.
-- Examine authentication failure details.
+- Examine authentication failure codes.
 - Identify suspicious login patterns.
 
 ## Key Learning Objectives
