@@ -63,6 +63,14 @@ This project focuses on analysing Windows Security Logs using Windows Event View
 
 ![Event ID 4625 Details Tab](event-4625-details-tab.png)
 
+### 5. Account Lockout Investigation – Event ID 4740
+
+- Filtered Windows Security logs using Event ID 4740.
+- Checked for account lockout events.
+- No account lockout events were found in the available Security logs.
+- Understood the difference between a workstation lock (Win + L) and an account lockout.
+- Learned that Event ID 4740 records account lockout activity.
+
 ## Key Learnings
 
 - Difference between successful and failed logons.
@@ -70,12 +78,12 @@ This project focuses on analysing Windows Security Logs using Windows Event View
 - How to filter Windows Security logs.
 - How to inspect authentication failure events.
 - How to collect evidence for suspicious login investigations.
+- Difference between workstation lock and account lockout.
 
 ## Upcoming Tasks
 
-- Analyse repeated failed login attempts.
-- Understand Event ID 4740 (Account Lockout).
 - Investigate Event ID 4672 (Special Privileges Assigned).
+- Understand privileged account activity.
 - Learn suspicious login detection and incident investigation.
 
 ## Project Status
