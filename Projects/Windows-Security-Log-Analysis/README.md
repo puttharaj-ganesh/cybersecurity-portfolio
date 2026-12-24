@@ -2,6 +2,7 @@
 
 ## Project Overview
 
+
 This project focuses on analysing Windows Security Logs using Windows Event Viewer as part of practical SOC Analyst training.
 
 ## Tools Used
