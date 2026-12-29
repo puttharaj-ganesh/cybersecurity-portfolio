@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This project focuses on analysing Windows Security Logs using Windows Event Viewer as part of practical SOC Analyst training.
+This project focuses on analysing Windows Security Logs using Windows Event Viewer as part of practical SOC Analyst training. The objective is to understand Windows authentication events, investigate login activity, identify privileged logons, and correlate security events.
 
 ## Tools Used
 
@@ -16,7 +16,11 @@ This project focuses on analysing Windows Security Logs using Windows Event View
 - Opened Windows Event Viewer.
 - Navigated to Windows Logs → Security.
 - Viewed recorded security events.
-- Identified important Windows Event IDs.
+- Identified important Windows Security Event IDs.
+
+**Screenshot:**
+
+![Windows Security Event Viewer](event-viewer-security.png)
 
 ### 2. Successful Logon Investigation – Event ID 4624
 
@@ -25,9 +29,11 @@ This project focuses on analysing Windows Security Logs using Windows Event View
 - Identified Logon Type 5 (Service Logon).
 - Understood how Windows services authenticate.
 
-**Screenshot:**
+**Screenshots:**
 
-![Event ID 4624 Logon Type 5](event-4624-logon-type-5.png)
+![Event ID 4624](event-id-4624.png)
+
+![Event ID 4624 Service Logon](event-4624-logon-type-5.png)
 
 ### 3. Failed Logon Investigation – Event ID 4625
 
@@ -37,29 +43,26 @@ This project focuses on analysing Windows Security Logs using Windows Event View
 - Performed a controlled test by entering an incorrect password.
 - Observed the resulting authentication failure event.
 
-**Screenshot:**
+**Screenshots:**
 
-![Event ID 4625 Logon Type 2](event-4625-logon-type-2.png)
+![Event ID 4625](event-id-4625.png)
 
-### 4. Brute Force Login Investigation – Event ID 4625
+![Event ID 4625 Interactive Logon](event-4625-logon-type-2.png)
+
+### 4. Repeated Failed Logon Investigation – Event ID 4625
 
 - Filtered Windows Security logs to identify failed login events.
 - Captured the filtered list of Event ID 4625 entries.
 - Examined the General tab for authentication failure information.
 - Inspected the Details tab for additional event fields.
-- Collected evidence for further investigation of repeated failed logins.
+- Collected evidence for investigating repeated failed login attempts.
+- Learned that repeated failures need further analysis before confirming a brute-force attack.
 
 **Screenshots:**
 
-**Filtered Event ID 4625 List**
-
-![Filtered Event ID 4625](event-4625-filtered-list.png)
-
-**Event ID 4625 General Details**
+![Filtered Event ID 4625 List](event-4625-filtered-list.png)
 
 ![Event ID 4625 General Details](event-4625-general-details.png)
-
-**Event ID 4625 Details Tab**
 
 ![Event ID 4625 Details Tab](event-4625-details-tab.png)
 
@@ -91,6 +94,7 @@ This project focuses on analysing Windows Security Logs using Windows Event View
 - Observed matching Logon IDs.
 - Confirmed that both events were associated with the same logon session.
 - Learned how SOC analysts correlate Windows Security events using Logon IDs.
+- Understood that matching Logon IDs establish a session relationship but do not automatically indicate malicious activity.
 
 **Screenshots:**
 
@@ -108,15 +112,18 @@ This project focuses on analysing Windows Security Logs using Windows Event View
 - Windows Logon Types 2 and 5.
 - How to filter Windows Security logs.
 - How to investigate authentication failure events.
+- How to investigate repeated failed login attempts.
 - How to identify account lockout events.
 - Understanding privileged logon activity.
 - How to correlate Windows Security events using Logon IDs.
 - How to collect evidence for security investigations.
+- Difference between normal system activity and potentially suspicious activity.
 
 ## Upcoming Tasks
 
 - Detect suspicious login activity.
 - Investigate unusual authentication patterns.
+- Analyse suspicious login behaviour.
 - Correlate multiple Windows Security events.
 - Develop practical SOC investigation skills.
 
