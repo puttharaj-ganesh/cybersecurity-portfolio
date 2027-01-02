@@ -11,7 +11,7 @@ The objective is to understand Windows authentication events, investigate login 
 - Windows 11
 - Windows Event Viewer
 - Windows PowerShell
-- Windows Security Audit Policy
+- Windows Security Auditing
 - GitHub
 
 ## Practical Investigations Completed
@@ -23,7 +23,8 @@ The objective is to understand Windows authentication events, investigate login 
 - Viewed recorded security events.
 - Identified important Windows Security Event IDs.
 
-**Screenshot:** `event-viewer-security.png`
+**Screenshot:**
+- `event-viewer-security.png`
 
 ### 2. Successful Logon Investigation — Event ID 4624
 
@@ -52,12 +53,12 @@ The objective is to understand Windows authentication events, investigate login 
 - `event-4625-details-tab.png`
 - `event-4625-logon-type-2.png`
 
-### 4. Repeated Failed Login Investigation
+### 4. Repeated Failed Login Investigation — Event ID 4625
 
 - Examined multiple Event ID 4625 entries.
 - Investigated repeated authentication failures.
 - Learned that repeated failed logins may indicate password guessing or brute-force activity.
-- Understood that further investigation is required before confirming an attack.
+- Understood that additional evidence is required before confirming an attack.
 
 ### 5. Account Lockout Investigation — Event ID 4740
 
@@ -73,7 +74,8 @@ The objective is to understand Windows authentication events, investigate login 
 - Understood why Windows assigns special privileges to certain logon sessions.
 - Learned that this event is not automatically suspicious.
 
-**Screenshot:** `Add Event ID 4672 privilege correlation screenshot.png`
+**Screenshot:**
+- `Add Event ID 4672 privilege correlation screenshot.png`
 
 ### 7. Windows Security Event Correlation — Event IDs 4624 and 4672
 
@@ -84,19 +86,20 @@ The objective is to understand Windows authentication events, investigate login 
 - Confirmed that both events were associated with the same logon session.
 - Learned how SOC analysts correlate Windows Security events using Logon IDs.
 
-**Screenshots:**
+**Screenshot:**
 - `event-4624-logon-correlation.png`
 
 ### 8. Process Creation Investigation — Event ID 4688
 
 - Learned that Event ID 4688 records process creation activity.
 - Enabled successful Process Creation auditing using Windows PowerShell.
-- Used the Audit Policy command to enable process creation auditing.
+- Used PowerShell to configure the audit policy.
 - Started Notepad to generate a test process creation event.
-- Investigated the resulting process creation event in Windows Event Viewer.
+- Investigated the resulting event in Windows Event Viewer.
 - Learned how SOC analysts monitor program execution.
 
-**Screenshot:** `event-id-4688-process-creation.png`
+**Screenshot:**
+- `event-id-4688-process-creation.png`
 
 ### 9. User Account Creation Investigation — Event ID 4720
 
@@ -105,7 +108,8 @@ The objective is to understand Windows authentication events, investigate login 
 - Examined the account creation event.
 - Learned how to identify who created a Windows user account.
 
-**Screenshot:** `event-id-4720-account-creation.png`
+**Screenshot:**
+- `event-id-4720-account-creation.png`
 
 ### 10. User Account Disabled Investigation — Event ID 4725
 
@@ -114,7 +118,8 @@ The objective is to understand Windows authentication events, investigate login 
 - Examined the account disablement event.
 - Learned how SOC analysts monitor account status changes.
 
-**Screenshot:** `event-id-4725-account-disabled.png`
+**Screenshot:**
+- `event-id-4725-account-disabled.png`
 
 ### 11. User Account Deleted Investigation — Event ID 4726
 
@@ -123,7 +128,8 @@ The objective is to understand Windows authentication events, investigate login 
 - Examined the account deletion event.
 - Learned how to investigate user account deletion activity.
 
-**Screenshot:** `event-id-4726-account-deleted.png`
+**Screenshot:**
+- `event-id-4726-account-deleted.png`
 
 ### 12. Security Log Clearing Investigation — Event ID 1102
 
@@ -133,6 +139,47 @@ The objective is to understand Windows authentication events, investigate login 
 - Understood why unexpected security log clearing can be an important investigation indicator.
 
 **Investigation Result:** No matching events found.
+
+### 13. Explicit Credential Logon Investigation — Event ID 4648
+
+- Investigated Event ID 4648 (A Logon Was Attempted Using Explicit Credentials).
+- Examined the Windows Security event details.
+- Learned how Windows records authentication attempts using explicitly supplied credentials.
+- Understood why SOC analysts investigate unusual credential usage.
+
+**Screenshot:**
+- `event-id-4648-explicit-credentials.png`
+
+### 14. Logoff Investigation — Event ID 4634
+
+- Investigated Event ID 4634 (An Account Was Logged Off).
+- Examined logon session information.
+- Identified account and Logon ID details.
+- Learned how logoff events can be correlated with successful logon events using Logon IDs.
+
+**Screenshot:**
+- `event-id-4634-logoff-investigation.png`
+
+### 15. User Account Enabled Investigation — Event ID 4722
+
+- Investigated Event ID 4722 (A User Account Was Enabled).
+- Used a temporary local Windows test account for the practical exercise.
+- Enabled the previously disabled test account using PowerShell.
+- Examined the account enablement event.
+- Learned how SOC analysts monitor account status changes.
+
+**Screenshot:**
+- `event-id-4722-account-enabled.png`
+
+### 16. Global Security Group Membership Investigation — Event ID 4728
+
+- Investigated Event ID 4728 (A Member Was Added to a Security-Enabled Global Group).
+- Examined the event and its group membership information.
+- Learned why unauthorised additions to privileged security groups can create security risks.
+- Understood the importance of identifying the account performing the action, the added member, and the target group.
+
+**Screenshot:**
+- `event-id-4728-global-group-member-added.png`
 
 ## Important Windows Security Event IDs
 
@@ -145,8 +192,11 @@ The objective is to understand Windows authentication events, investigate login 
 | 4672 | Special Privileges Assigned |
 | 4688 | Process Creation |
 | 4720 | User Account Created |
+| 4722 | User Account Enabled |
 | 4725 | User Account Disabled |
 | 4726 | User Account Deleted |
+| 4728 | Member Added to Global Security Group |
+| 4732 | Member Added to Local Security Group |
 | 4740 | User Account Locked Out |
 | 1102 | Security Audit Log Cleared |
 
@@ -161,18 +211,22 @@ The objective is to understand Windows authentication events, investigate login 
 - Investigating privileged logon activity.
 - Correlating Windows Security events using Logon IDs.
 - Monitoring process creation activity.
-- Investigating user account creation, disablement, and deletion.
+- Investigating user account creation, enablement, disablement, and deletion.
+- Investigating explicit credential usage.
+- Understanding security group membership changes.
 - Understanding security log clearing events.
-- Using PowerShell to perform basic Windows security administration.
+- Using PowerShell for basic Windows security administration.
 - Collecting and documenting evidence for SOC investigations.
 
 ## Upcoming Tasks
 
-- Investigate explicit credential usage (Event ID 4648).
-- Investigate additional Windows authentication events.
-- Perform more advanced event correlation.
-- Begin SIEM-based log analysis using Splunk.
-- Develop practical detection and investigation skills.
+- Local Security Group Membership Investigation — Event ID 4732.
+- Additional Windows authentication investigations.
+- Advanced Windows Security event correlation.
+- SOC monitoring and detection using Splunk.
+- Searching security logs using Splunk Search Processing Language (SPL).
+- Creating security alerts and dashboards.
+- Preparing SOC investigation reports.
 
 ## Project Status
 
